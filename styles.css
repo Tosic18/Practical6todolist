@@ -1,127 +1,113 @@
-/* Basic reset */
-* {
-	margin: 0;
-	padding: 0;
-	box-sizing: border-box;
-}
-
-/* Body styling */
 body {
-	font-family: 'Roboto', sans-serif;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	min-height: 100vh;
-	background-color: #e8f4f8; /* Updated background color */
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 50px;
+    margin: 0;
 }
 
-/* Container to hold everything */
 .container {
-	background-color: #ffffff;
-	border-radius: 12px;
-	padding: 30px;
-	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-	width: 500px;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
 }
 
-/* Heading styling */
 h1 {
-	font-size: 2.2rem;
-	margin-bottom: 20px;
-	font-weight: 700;
-	color: #1a73e8; /* Updated to a calming blue tone */
-	text-align: center;
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
 }
 
-/* Input container for task entry */
-.input-container {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	margin-bottom: 20px;
+.input-group {
+    display: flex;
+    margin-bottom: 20px;
 }
 
-/* Input box styling */
-input[type="text"] {
-	width: 70%;
-	padding: 12px;
-	font-size: 1rem;
-	border-radius: 8px;
-	border: 2px solid #1a73e8; /* Updated border color */
-	outline: none;
-	transition: 0.3s;
+#taskInput {
+    flex-grow: 1;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px 0 0 5px;
+    font-size: 16px;
 }
 
-input[type="text"]:focus {
-	border-color: #0056b3; /* Darker focus border */
-	box-shadow: 0 0 5px #0056b3;
+.input-group button {
+    padding: 10px 15px;
+    border: none;
+    background-color: #007bff; /* Синій */
+    color: white;
+    cursor: pointer;
+    border-radius: 0 5px 5px 0;
+    transition: background-color 0.3s;
 }
 
-/* Add button styling */
-button {
-	padding: 12px 20px;
-	background-color: #1a73e8;
-	color: #fff;
-	border: none;
-	border-radius: 8px;
-	font-size: 1rem;
-	cursor: pointer;
-	transition: 0.3s;
+.input-group button:hover {
+    background-color: #0056b3;
 }
 
-button:hover {
-	background-color: #0056b3; /* Darker hover color */
+#taskList {
+    list-style: none;
+    padding: 0;
 }
 
-/* Task list styling */
-ul {
-	list-style: none;
-	padding: 0;
+#taskList li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    margin-bottom: 8px;
+    background-color: #f9f9f9;
+    border: 1px solid #eee;
+    border-radius: 5px;
 }
 
-/* Task item styling */
-li {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	padding: 10px 0;
-	border-bottom: 1px dashed #ccc; /* Updated to dashed separator */
-	font-size: 1rem;
+.task-text {
+    flex-grow: 1;
+    margin-right: 10px;
+    word-break: break-word; 
+    font-size: 16px;
 }
 
-/* Task completion button styling */
-li button {
-	background-color: transparent;
-	color: #34a853; /* Green for complete button */
-	font-size: 1.5rem;
-	border: none;
-	cursor: pointer;
-	margin-right: 10px;
-	transition: 0.3s;
+/* Стиль для виконаного завдання */
+.completed .task-text {
+    text-decoration: line-through;
+    color: #888;
 }
 
-li button:hover {
-	color: #0c661b; /* Darker green on hover */
+.task-actions button {
+    padding: 5px 10px;
+    margin-left: 5px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 14px;
 }
 
-/* Remove button */
-li .remove-btn {
-	background-color: #ea4335; /* Red color for remove button */
-	color: #fff;
-	border: none;
-	border-radius: 5px;
-	padding: 5px 10px;
-	cursor: pointer;
-	font-size: 0.9rem;
-	transition: 0.3s;
+.complete-btn {
+    background-color: #28a745; /* Зелений */
+    color: white;
 }
 
-li .remove-btn:hover {
-	background-color: #b71c1c; /* Darker red on hover */
+.complete-btn:hover {
+    opacity: 0.9;
 }
 
-/* Task text styling */
-.completed {
-	text-decoration: line-through;
-	color: #6c757d;
+.remove-btn {
+    background-color: #dc3545; /* Червоний */
+    color: white;
+}
+
+.remove-btn:hover {
+    opacity: 0.9;
+}
+
+/* Зміна кольору кнопки, коли завдання виконано */
+.completed .complete-btn {
+    background-color: #ffc107; /* Жовтий */
+    color: #333;
 }
